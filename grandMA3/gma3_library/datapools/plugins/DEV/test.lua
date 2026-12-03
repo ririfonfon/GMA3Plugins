@@ -1,5 +1,56 @@
+return function()
+    local mode = 1
+    local grp = 107
+    local Grid_Ref = DataPool().Groups[1000].selectiondata
+    local Grp_cible = DataPool().Groups[grp].selectiondata
+    local fixd, fidx, fidy, fidz,full_id
+    local cible = {}
+    CmdIndirectWait('Blind On')
+    for i, cib in pairs(Grp_cible) do
+        local fixcib = GetSubfixture(cib.sf_index)
+        local levels = {}
+        local current = fixcib
+        while current and current:GetClass() ~= 'Fixture' do
+            table.insert(levels, 1, current.index)
+            current = current:Parent()
+        end
+        full_id = tostring(current.fid)
+        for _, inst in ipairs(levels) do
+            full_id = full_id .. "." .. tostring(inst)
+        end
+        -- Echo('full_id ' .. full_id)
+        if fixcib and fixcib.fixture then
+            -- Echo('fixtures ' .. fixcib.fixture.fid)
+            cible[i] = full_id
+        end
+    end
+    for _, fid in pairs(cible) do
+        for _, item in pairs(Grid_Ref) do
+            local subfixture = GetSubfixture(item.sf_index)
+            if subfixture and subfixture.fixture then
+                fixd = subfixture.fixture.fid
+            end
+            if math.floor(fid) == fixd then
+                fidx = item.grid.x
+                fidy = item.grid.y
+                fidz = item.grid.z
+            end
+        end
+        Cmd(string.format("Grid %d/%d/%d", fidx, fidy, fidz))
+        coroutine.yield(0.01)
+        Cmd('fixture ' .. fid)
+    end
 
--- cmd seq master 
+    Cmd('Store Group ' .. grp .. '/Overwrite')
+
+    CmdIndirectWait('Clear All')
+    CmdIndirectWait('Blind Off')
+end
+
+
+
+
+-- cmd seq master
 -- return function()
 --     local Group, Pool, Seq_S, Seq_E
 --     -- create inputs:
@@ -149,33 +200,33 @@
 --     end
 -- end
 
--- OFF TAG
-return function()
-    for i = 1890, 1937 do
-        local SeqObject = Root().ShowData.DataPools[3].Sequences
-        local Seq = SeqObject[i]
-        if Seq ~= nil then
-            if Seq.Name ~= nil then
-                Echo(Seq.Name)
-                -- Echo(Seq.Tags)
+-- -- OFF TAG
+-- return function()
+--     for i = 1890, 1937 do
+--         local SeqObject = Root().ShowData.DataPools[3].Sequences
+--         local Seq = SeqObject[i]
+--         if Seq ~= nil then
+--             if Seq.Name ~= nil then
+--                 Echo(Seq.Name)
+--                 -- Echo(Seq.Tags)
 
-                local texte = Seq.Tags
-                local resultats = {}
+--                 local texte = Seq.Tags
+--                 local resultats = {}
 
-                -- Extrait tout ce qui se trouve entre les virgules et les deux-points
-                for item in string.gmatch(texte, "([^,:]+):[^,]+") do
-                    table.insert(resultats, item)
-                end
+--                 -- Extrait tout ce qui se trouve entre les virgules et les deux-points
+--                 for item in string.gmatch(texte, "([^,:]+):[^,]+") do
+--                     table.insert(resultats, item)
+--                 end
 
-                -- Affichage pour vérifier le résultat
-                for _, valeur in ipairs(resultats) do
-                    Echo("extract " .. valeur)
-                    CmdIndirectWait("Assign Off Tag '" .. valeur .. "' at " .. Seq)
-                end
-            end
-        end
-    end
-end
+--                 -- Affichage pour vérifier le résultat
+--                 for _, valeur in ipairs(resultats) do
+--                     Echo("extract " .. valeur)
+--                     CmdIndirectWait("Assign Off Tag '" .. valeur .. "' at " .. Seq)
+--                 end
+--             end
+--         end
+--     end
+-- end
 
 -- return function()
 --     for i = 2001, 2458 do
