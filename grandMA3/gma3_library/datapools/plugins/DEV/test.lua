@@ -118,8 +118,24 @@
 --         end
 --     end
 -- end
+
+-- -- clear cmd
 -- return function()
---     for i = 301, 2887 do
+--     for i = 1, 2887 do
+--         local SeqObject = Root().ShowData.DataPools[10].Sequences
+--         local Seq = SeqObject[i]
+--         if Seq ~= nil then
+--             Seq[3][1].command = ''
+--             Seq[4][1].command = ''
+--             local off = Seq['OffCue'][1]
+--             off.command = ''
+--         end
+--     end
+-- end
+
+-- del cue 1 & 2 clear off cmd
+-- return function()
+--     for i = 1827, 1874 do
 --         local SeqObject = Root().ShowData.DataPools[10].Sequences
 --         local Seq = SeqObject[i]
 --         if Seq ~= nil then
@@ -135,7 +151,7 @@
 
 -- OFF TAG
 return function()
-    for i = 1638, 1697 do
+    for i = 1890, 1937 do
         local SeqObject = Root().ShowData.DataPools[3].Sequences
         local Seq = SeqObject[i]
         if Seq ~= nil then
@@ -258,18 +274,7 @@ end
 --         end
 --     end
 -- end
--- return function()
---     for i = 612, 619 do
---         local SeqObject = Root().ShowData.DataPools[3].Sequences
---         local Seq = SeqObject[i]
---         if Seq ~= nil then
---             Seq[3][1].command = ''
---             Seq[4][1].command = ''
---             local off = Seq['OffCue'][1]
---             off.command = ''
---         end
---     end
--- end
+
 -- return function()
 --     for i = 1023, 2887 do
 --         local SeqObject = Root().ShowData.DataPools[3].Sequences
