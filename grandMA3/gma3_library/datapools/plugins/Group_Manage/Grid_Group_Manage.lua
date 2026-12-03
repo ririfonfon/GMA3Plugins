@@ -8,7 +8,7 @@ Version :
 Created by Richard Fontaine "RIRI", Decembre 2026.
 --]]
 
-function Grid_Group_Manage(grp_ref, grp_cible)
+function Grid_Group_Manage_lua(grp_ref, grp_cible)
     local Grid_Ref = DataPool().Groups[grp_ref].selectiondata
     local Grp_cible = DataPool().Groups[grp_cible].selectiondata
     local fixd, fidx, fidy, fidz, full_id
