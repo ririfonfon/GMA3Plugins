@@ -5,3 +5,6 @@
 libcache.dat
 
 # things I don't want to commit
+grandMA3/gma3_library/datapools/plugins/ColorReadOutChanger/
+grandMA3/gma3_library/datapools/plugins/LayoutFrom3D/
+grandMA3/gma3_library/datapools/plugins/LayoutFromPatch/
