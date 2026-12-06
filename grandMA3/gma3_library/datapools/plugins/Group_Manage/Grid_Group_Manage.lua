@@ -3,7 +3,7 @@ Releases:
 * 2.5.1.1
 
 Version :
-* 0.0.0.1
+* 0.0.0.3
 
 Created by Richard Fontaine "RIRI", Decembre 2026.
 --]]
@@ -11,11 +11,10 @@ Created by Richard Fontaine "RIRI", Decembre 2026.
 function Grid_Group_Manage_lua(grp_ref, grp_cible)
     local Grid_Ref = DataPool().Groups[grp_ref].selectiondata
     local Grp_cible = DataPool().Groups[grp_cible].selectiondata
-    local fixd, fidx, fidy, fidz, full_id
+    local fixd, fidx, fidy, fidz, full_id, fidh, fidhx, fidhy, fidhz
     local cible = {}
-    CmdIndirectWait('Blind On')
-    CmdIndirectWait('Store Group 999/Overwrite')
-    CmdIndirectWait('Clear')
+    Cmd('Preview Toggle')
+
     for i, cib in pairs(Grp_cible) do
         local fixcib = GetSubfixture(cib.sf_index)
         local levels = {}
@@ -32,7 +31,8 @@ function Grid_Group_Manage_lua(grp_ref, grp_cible)
             cible[i] = full_id
         end
     end
-    for _, fid in pairs(cible) do
+    for i, fid in pairs(cible) do
+        Echo(i)
         for _, item in pairs(Grid_Ref) do
             local subfixture = GetSubfixture(item.sf_index)
             if subfixture and subfixture.fixture then
@@ -44,12 +44,27 @@ function Grid_Group_Manage_lua(grp_ref, grp_cible)
                 fidz = item.grid.z
             end
         end
-        Cmd(string.format("Grid %d/%d/%d", fidx, fidy, fidz))
-        coroutine.yield(0.01)
-        Cmd('fixture ' .. fid)
+        if i == 1 then
+            fidh = fid
+            fidhx = fidx
+            fidhy = fidy
+            fidhz = fidz
+        end
+        if i < 2 then
+            Cmd(string.format("Grid %d/%d/%d", fidx, fidy, fidz))
+            Cmd('fixture ' .. fid)
+        elseif i == 2 then
+            Cmd(string.format("Grid %d/%d/%d", fidx, fidy, fidz))
+            Cmd('fixture ' .. fid)
+            Cmd(string.format("Grid %d/%d/%d", fidhx, fidhy, fidhz))
+            Cmd('fixture ' .. fidh)
+            coroutine.yield(yield)
+        elseif i > 2 then
+            Cmd(string.format("Grid %d/%d/%d", fidx, fidy, fidz))
+            Cmd('fixture ' .. fid)
+        end
     end
     Cmd('Store Group ' .. grp_cible .. '/Overwrite')
     CmdIndirectWait('Clear')
-    CmdIndirectWait('Group 999')
-    CmdIndirectWait('Blind Off')
+    CmdIndirectWait('Preview Toggle')
 end
