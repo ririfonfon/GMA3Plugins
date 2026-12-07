@@ -3,8 +3,7 @@ Releases:
 * 2.5.1.0
 
 Version:
-* 2.4.2.3
-
+* 2.4.2.4
 Rewrite by Richard Fontaine "RIRI", June 2026.
 --]]
 
@@ -105,7 +104,7 @@ function LC_Create_Preset_25(TCol, StColName, StringColName, SelectedGelNr, pref
         local convert = prefix .. StringColName
         local Name = string.gsub(convert, " ", "_")
         CmdIndirectWait('At Gel ' .. SelectedGelNr .. "." .. col .. '')
-        CmdIndirectWait('Store DataPool ' .. Construct_Pool .. ' Preset 25.' .. All_5_Current .. '/u/nc')
+        CmdIndirectWait('Store DataPool ' .. Construct_Pool .. ' Preset 25.' .. All_5_Current .. '/global/nc')
         CmdIndirectWait('Label DataPool ' .. Construct_Pool .. ' Preset 25.' .. All_5_Current .. " " .. Name .. " ")
         All_5_NrEnd = All_5_Current
         All_5_Current = math.floor(All_5_Current + 1)
