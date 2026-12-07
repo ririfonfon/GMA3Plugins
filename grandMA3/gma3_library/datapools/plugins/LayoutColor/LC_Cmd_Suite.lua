@@ -3,7 +3,7 @@ Releases:
 * 2.5.1.0
 
 Version:
-* 2.3.6.1
+* 2.4.2.6
 
 Rewrite by Richard Fontaine "RIRI", June 2026.
 --]]
@@ -90,7 +90,7 @@ function LC_Create_Phase_Sequence(LayY, LayX, LayW, Axes, First_Id_Lay, LayNr, C
     -- Cmd('Assign ' .. Layout_Object[TLayNr][Nr.No] .. " at " .. tag_V)
     LC_Set_Def(TLayNr, Nr, Layout_Object)
     LayX = math.floor(LayX + LayW + 20)
-    LayNr = LC_Command_Title('none > none', 'Value' .. surfix[Axes], TLayNr, LayNr, LayX - 120, LayY - 30, 700, 170,
+    LayNr = LC_Command_Title('none > none', 'phase Value ' .. surfix[Axes], TLayNr, LayNr, LayX - 120, LayY - 30, 700, 170,
         1, Construct_Pool, Visi)
     Layout_Object[TLayNr][LayNr]:Set('Tags', tag_V.Name .. ':0')
     -- Cmd('Assign ' .. Layout_Object[TLayNr][LayNr] .. " at " .. tag_V)
@@ -147,7 +147,7 @@ function LC_Create_Group_Sequence(CurrentMacroNr, FirstSeqGrp, CurrentSeqNr, Las
         LayNr = LC_Command_Title('GROUP', 'Titre', TLayNr, LayNr, LayX - 120, LayY - 30, 700, 170, 2, Construct_Pool,
             Visi)
     end
-    LayNr = LC_Command_Title('None', 'Value' .. surfix[Axes], TLayNr, LayNr, LayX - 120, LayY - 30, 700, 170, 3,
+    LayNr = LC_Command_Title('None', 'group Value ' .. surfix[Axes], TLayNr, LayNr, LayX - 120, LayY - 30, 700, 170, 3,
         Construct_Pool, Visi)
     Layout_Object[TLayNr][LayNr]:Set('Tags', tag_V.Name .. ':0')
     -- Cmd('Assign ' .. Layout_Object[TLayNr][LayNr] .. " at " .. tag_V)
@@ -264,7 +264,7 @@ function LC_Create_Block_Sequence(CurrentMacroNr, FirstSeqBlock, CurrentSeqNr, L
         LayNr = LC_Command_Title('BLOCK', 'Titre', TLayNr, LayNr, LayX, LayY, 580, 140, 2, Construct_Pool, Visi)
     end
 
-    LayNr = LC_Command_Title('none', 'Value' .. surfix[Axes], TLayNr, LayNr, LayX, LayY, 580, 140, 3, Construct_Pool,
+    LayNr = LC_Command_Title('none', 'block Value ' .. surfix[Axes], TLayNr, LayNr, LayX, LayY, 580, 140, 3, Construct_Pool,
         Visi)
     Layout_Object[TLayNr][LayNr]:Set('Tags', tag_V.Name .. ':0')
     -- Cmd('Assign ' .. Layout_Object[TLayNr][LayNr] .. " at " .. tag_V)
@@ -383,7 +383,7 @@ function LC_Create_Wings_Sequence(CurrentMacroNr, FirstSeqWings, CurrentSeqNr, L
         LayNr = LC_Command_Title('WINGS', 'Titre', TLayNr, LayNr, LayX, LayY, 580, 140, 2, Construct_Pool, Visi)
     end
 
-    LayNr = LC_Command_Title('none', 'Value' .. surfix[Axes], TLayNr, LayNr, LayX, LayY, 580, 140, 3, Construct_Pool,
+    LayNr = LC_Command_Title('none', 'wings Value ' .. surfix[Axes], TLayNr, LayNr, LayX, LayY, 580, 140, 3, Construct_Pool,
         Visi)
     Layout_Object[TLayNr][LayNr]:Set('Tags', tag_V.Name .. ':0')
     -- Cmd('Assign ' .. Layout_Object[TLayNr][LayNr] .. " at " .. tag_V)
