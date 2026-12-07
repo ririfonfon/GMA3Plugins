@@ -1,9 +1,9 @@
 --[[
 Releases:
-* 2.5.1.0
+* 2.5.1.1
 
 Version:
-* 2.0.0.1
+* 2.0.0.2
 
 Created by Richard Fontaine "RIRI", July 2026.
 --]]
@@ -142,7 +142,7 @@ function PC_Create_Preset_25(TCol, StColName, StringColName, SelectedGelNr, pref
         Preset25Object[All_5_Current]:Set('Name', All_5_Current .. "_" .. Name)
 
         CmdIndirectWait('At Gel ' .. SelectedGelNr .. "." .. col .. '')
-        CmdIndirectWait('Store ' .. Preset25Object[All_5_Current] .. '/u/nc')
+        CmdIndirectWait('Store ' .. Preset25Object[All_5_Current] .. '/global/nc')
         All_5_NrEnd = All_5_Current
         All_5_Current = math.floor(All_5_Current + 1)
     end
@@ -160,7 +160,7 @@ function PC_Create_Preset_Ref_1234(All_5_Current, SelectedGelNr, Construct_Pool)
         Preset25Object:Acquire()
         Preset25Object:Create(All_5_Current)
         CmdIndirectWait('At Gel ' .. SelectedGelNr .. ".1")
-        CmdIndirectWait('Store ' .. Preset25Object[All_5_Current] .. '/u/nc')
+        CmdIndirectWait('Store ' .. Preset25Object[All_5_Current] .. '/global/nc')
         All_5_Current = math.floor(All_5_Current + 1)
     end
     local Preset_Ref = All_5_Current - 4
@@ -180,7 +180,7 @@ function PC_Create_Phaser(All_5_Current, Preset_Ref, prefix, Argument_Ref, Phase
     CmdIndirectWait('Attribute "ColorRGB_G" At Relative 0')
     CmdIndirectWait('Attribute "ColorRGB_B" At Relative 0')
     CmdIndirectWait('Attribute "ColorRGB_W" At Relative 0')
-    CmdIndirectWait('Store DataPool ' .. Construct_Pool .. ' Preset 25.' .. All_5_Current .. '/u/nc')
+    CmdIndirectWait('Store DataPool ' .. Construct_Pool .. ' Preset 25.' .. All_5_Current .. '/global/nc')
     Preset25Object[All_5_Current]:Set('Name', All_5_Current .. "_" .. prefix .. "off")
     Phaser_Off = All_5_Current
     All_5_Current = math.floor(All_5_Current + 1)
@@ -221,7 +221,7 @@ function PC_Create_Phaser(All_5_Current, Preset_Ref, prefix, Argument_Ref, Phase
                 CmdIndirectWait('Previous Step')
             end
 
-            CmdIndirectWait('Store DataPool ' .. Construct_Pool .. ' Preset 25.' .. All_5_Current .. '/u/nc')
+            CmdIndirectWait('Store DataPool ' .. Construct_Pool .. ' Preset 25.' .. All_5_Current .. '/global/nc')
             Preset25Object[All_5_Current]:Set('Name', prefix .. Argument_Ref[g].Name)
             All_5_Current = math.floor(All_5_Current + 1)
         end
