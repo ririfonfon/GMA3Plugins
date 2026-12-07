@@ -3,7 +3,8 @@ Releases:
 * 2.5.1.0
 
 Version:
-* 2.4.2.4
+* 2.4.2.6
+
 Rewrite by Richard Fontaine "RIRI", June 2026.
 --]]
 
@@ -428,7 +429,8 @@ function LC_Command_Title(title, note, TLayNr, LayNr, LayX, LayY, Pw, Ph, align,
     Layout_Object[TLayNr][Nr.No]:Set('height', Ph)
     Layout_Object[TLayNr][Nr.No]:Set('Note', note)
     Layout_Object[TLayNr][Nr.No]:Set('customtexttext', title)
-    Layout_Object[TLayNr][Nr.No]:Set('Name', title)
+    Layout_Object[TLayNr][Nr.No]:Set('Name', note)
+    -- Layout_Object[TLayNr][Nr.No]:Set('Name', title)
     Layout_Object[TLayNr][Nr.No]:Set('visibilityborder', 'None')
     Layout_Object[TLayNr][Nr.No]:Set('bordersize', 0)
     Layout_Object[TLayNr][Nr.No]:Set('customtextsize', 24)
@@ -587,7 +589,7 @@ function LC_Create_Fade_Sequences(MakeX, CurrentSeqNr, CurrentMacroNr, prefix, s
         LayNr = LC_Command_Title('Ex.Time', 'Titre', TLayNr, LayNr, LayX, LayY, 700, 140, 1, Construct_Pool, Visi)
         LayNr = LC_Command_Title('FADE', 'Titre', TLayNr, LayNr, LayX, LayY, 700, 140, 2, Construct_Pool, Visi)
     end
-    LayNr = LC_Command_Title('none > none', 'Value' .. surfix[Axes], TLayNr, LayNr, LayX, LayY, 700, 140, 3,
+    LayNr = LC_Command_Title('none > none', 'Fade Value ' .. surfix[Axes], TLayNr, LayNr, LayX, LayY, 700, 140, 3,
         Construct_Pool, Visi)
     Layout_Object[TLayNr][LayNr]:Set('Tags', tag_V.Name .. ':0')
     -- Cmd('Assign ' .. Layout_Object[TLayNr][LayNr] .. " at " .. tag_V)
@@ -702,7 +704,7 @@ function LC_Create_Delay_From_Sequences(First_Id_Lay, LayNr, CurrentSeqNr, Curre
         Visi = 1
         LayNr = LC_Command_Title('DELAY FROM', 'Titre', TLayNr, LayNr, LayX, LayY, 580, 140, 2, Construct_Pool, Visi)
     end
-    LayNr = LC_Command_Title('none', 'Value' .. surfix[Axes], TLayNr, LayNr, LayX, LayY, 580, 140, 3, Construct_Pool,
+    LayNr = LC_Command_Title('none', 'delay From Value ' .. surfix[Axes], TLayNr, LayNr, LayX, LayY, 580, 140, 3, Construct_Pool,
         Visi)
     Layout_Object[TLayNr][LayNr]:Set('Tags', tag_V.Name .. ':0')
     -- Cmd('Assign ' .. Layout_Object[TLayNr][LayNr] .. " at " .. tag_V)
@@ -818,7 +820,7 @@ function LC_Create_Delay_To_Sequences(Axes, First_Id_Lay, LayNr, CurrentSeqNr, C
         LayNr = LC_Command_Title('DELAY TO', 'Titre', TLayNr, LayNr, LayX, LayY, 580, 140, 2, Construct_Pool, Visi)
     end
 
-    LayNr = LC_Command_Title('none', 'Value' .. surfix[Axes], TLayNr, LayNr, LayX, LayY, 580, 140, 3, Construct_Pool,
+    LayNr = LC_Command_Title('none', 'delay to Value ' .. surfix[Axes], TLayNr, LayNr, LayX, LayY, 580, 140, 3, Construct_Pool,
         Visi)
     Layout_Object[TLayNr][LayNr]:Set('Tags', tag_V.Name .. ':0')
     -- Cmd('Assign ' .. Layout_Object[TLayNr][LayNr] .. " at " .. tag_V)
