@@ -1,9 +1,9 @@
 --[[
 Releases:
-* 2.5.1.0
+* 2.5.1.1
 
 Version:
-* 2.3.6.1
+* 2.0.0.2
 
 Rewrite by Richard Fontaine "RIRI", July 2026.
 --]]
