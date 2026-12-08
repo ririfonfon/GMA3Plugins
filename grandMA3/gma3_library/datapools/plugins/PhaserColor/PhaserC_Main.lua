@@ -1,9 +1,9 @@
 --[[
 Releases:
-* 2.5.1.0
+* 2.5.1.1
 
 Version:
-* 2.0.0.1
+* 2.0.0.2
 
 
 Created by Richard Fontaine "RIRI", July 2026.
