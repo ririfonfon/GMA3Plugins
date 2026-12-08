@@ -32,7 +32,7 @@ function Grid_Group_Manage_lua(grp_ref, grp_cible)
         end
     end
     for i, fid in pairs(cible) do
-        Echo(i)
+        -- Echo(i)
         for _, item in pairs(Grid_Ref) do
             local subfixture = GetSubfixture(item.sf_index)
             if subfixture and subfixture.fixture then
