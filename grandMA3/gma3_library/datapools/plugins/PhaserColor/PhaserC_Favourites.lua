@@ -91,12 +91,13 @@ function Create_PC_Favourite_Layout(LayNr, CurrentMacroNr, LayH, LayW, TLayNr, C
         Layout_Object[TLayNr][Nr.No]:Set('visibilityindicatorbar', false)
         Layout_Object[TLayNr][Nr.No]:Set('visibilityobjectname', false)
         Layout_Object[TLayNr][Nr.No]:Set('visibilityborder', false)
+        Layout_Object[TLayNr][Nr.No]:Set('Note', 'Favorite Nr : ' .. line_num)
         LayX = LayX + 120
         LayNr = LayNr + 1
         line_num = line_num + 1
         ref_pool_obj = ref_pool_obj + 1
     end
-    return 
+    return
 end
 
 -- end PhaserC_Favourites.lua
